@@ -72,3 +72,23 @@ output/results.json
 ## Disclaimer
 
 This tool is intended for educational purposes and authorized security testing only.
+
+---
+
+## Demo
+
+![Bug Bounty Recon Demo](screenshots/demo.png)
+
+---
+
+## Roadmap
+
+Future improvements planned for Bug Bounty Recon:
+
+- JavaScript endpoint extraction
+- Response size filtering
+- Support for custom status codes
+- Export results to CSV
+- Improved progress statistics
+- Recursive directory discovery
+
