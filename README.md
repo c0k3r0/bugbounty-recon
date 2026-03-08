@@ -1,5 +1,10 @@
 # Bug Bounty Recon
 
+![Python](https://img.shields.io/badge/python-3.x-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Status](https://img.shields.io/badge/status-active-success)
+![Security Tool](https://img.shields.io/badge/category-security%20tool-red)
+
 Bug Bounty Recon is a lightweight web reconnaissance tool designed for bug bounty hunting and CTF environments.
 
 It performs endpoint discovery using wordlists with multithreading and safe rate limiting.
