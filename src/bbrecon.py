@@ -5,6 +5,11 @@ import time
 import argparse
 import concurrent.futures
 import threading
+import json
+
+from tqdm import tqdm
+
+results = []
 
 # disable SSL warnings
 requests.packages.urllib3.disable_warnings()
@@ -125,11 +130,11 @@ def scan_endpoint(target, endpoint, headers, delay, protocol):
         status = response.status_code
 
         if status == 200:
-            print(f"[FOUND] {url} -> {status}")
+            tqdm.write(f"[FOUND] {url} -> {status}")
             save_result(url, status)
 
         elif status == 403:
-            print(f"[FORBIDDEN] {url} -> {status}")
+            tqdm.write(f"[FORBIDDEN] {url} -> {status}")
             save_result(url, status)
 
         time.sleep(delay)
@@ -154,24 +159,37 @@ def scan_target(target, endpoints, headers, delay, threads, protocol):
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=threads) as executor:
 
-        futures = []
+        with tqdm(total=len(endpoints), desc="Scanning", unit="req", dynamic_ncols=True) as progress:
 
-        for endpoint in endpoints:
-            futures.append(
-                executor.submit(scan_endpoint, target, endpoint, headers, delay, protocol)
-            )
+            futures = []
 
-        for future in concurrent.futures.as_completed(futures):
-            pass
+            for endpoint in endpoints:
+                future = executor.submit(scan_endpoint, target, endpoint, headers, delay, protocol)
+                futures.append(future)
+
+            for future in concurrent.futures.as_completed(futures):
+                progress.update(1)
 
 
 def save_result(url, status):
 
-    output_file = "../output/results.txt"
+    with open("../output/results.txt", "a") as file:
+        file.write(f"{url} -> {status}\n")
 
-    with file_lock:
-        with open(output_file, "a") as file:
-            file.write(f"{url} -> {status}\n")
+    results.append({
+        "url": url,
+        "status": status
+    })
+
+
+def export_json():
+
+    output_file = "../output/results.json"
+
+    with open(output_file, "w") as f:
+        json.dump(results, f, indent=4)
+
+    print(f"\n[INFO] JSON results exported to {output_file}")
 
 
 def parse_arguments():
@@ -255,7 +273,8 @@ def main():
     endpoints = load_wordlist(wordlist_path)
 
     scan_target(target, endpoints, headers, delay, threads, protocol)
-
+    
+    export_json()
 
 if __name__ == "__main__":
     main()
