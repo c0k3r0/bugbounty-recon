@@ -1,4 +1,21 @@
-venv/
+# Python
 __pycache__/
 *.pyc
-output/
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+env/
+
+# Output files
+output/*.txt
+output/*.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

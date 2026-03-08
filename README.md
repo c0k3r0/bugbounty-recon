@@ -1,26 +1,35 @@
-# BUG BOUNTY RECOON by c0k3r0
+# Bug Bounty Recon
 
-Bug Bounty Recon is a safe reconnaissance tool designed to help security researchers discover web endpoints during bug bounty programs.
+Bug Bounty Recon is a lightweight web reconnaissance tool designed for bug bounty hunting and CTF environments.
 
-The tool performs controlled endpoint discovery with rate limiting and custom HTTP headers.
+It performs endpoint discovery using wordlists with multithreading and safe rate limiting.
 
 ---
 
 ## Features
 
-- Custom HTTP User-Agent for bug bounty identification
 - Endpoint discovery using wordlists
+- Multithreaded scanning
+- Automatic HTTP/HTTPS detection
+- Detection of sensitive endpoints
 - Rate limiting between requests
-- Automatic result logging
-- Controlled multithreading
-- Detection of common sensitive endpoints (.git, .env, backups)
+- Progress bar during scans
+- Export results to JSON
 
 ---
 
-## Requirements
+## Installation
 
-Python 3  
-Requests library
+Clone the repository:
+
+git clone https://github.com/c0k3r0/bugbounty-recon.git
+
+cd bugbounty-recon
+
+Create a virtual environment:
+
+python3 -m venv venv
+source venv/bin/activate
 
 Install dependencies:
 
@@ -30,36 +39,31 @@ pip install -r requirements.txt
 
 ## Usage
 
-python src/bbrecon.py -d DOMAIN -w WORDLIST -t DELAY -c THREADS -H USER_AGENT
-
-Example:
-
 python src/bbrecon.py \
 -d example.com \
 -w wordlists/endpoints.txt \
 -t 1 \
 -c 5 \
--H "BugBountyResearcher"
+-H "Researcher"
 
 ---
 
-## Arguments
+## Example Output
 
--d   Target domain  
--w   Wordlist path  
--t   Delay between requests (seconds)  
--c   Number of concurrent threads  
--H   Custom User-Agent header
+[FOUND] http://target/index.php -> 200  
+[FORBIDDEN] http://target/server-status -> 403
 
 ---
 
 ## Output
 
-Results are automatically saved in:
+Results are saved in:
 
-output/results.txt
+output/results.txt  
+output/results.json
 
-Example output:
+---
 
-https://example.com/admin -> 200  
-https://example.com/api -> 403
+## Disclaimer
+
+This tool is intended for educational purposes and authorized security testing only.
